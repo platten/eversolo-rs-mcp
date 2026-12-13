@@ -1,0 +1,8 @@
+/.operator/
+/.superpowers/
+docs/superpowers/
+/target/
+/devices.json
+/.env
+/ref-eversolo-mcp/
+/.refcache/

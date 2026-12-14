@@ -60,10 +60,12 @@ jobs:
           curl -fsSL "$base/$asset" -o "$RUNNER_TEMP/$asset"
           curl -fsSL "$base/$asset.sha256" -o "$RUNNER_TEMP/$asset.sha256"
           ( cd "$RUNNER_TEMP" && sha256sum --check "$asset.sha256" )
+          mkdir -p "$HOME/.local/bin"
           tar xJ --strip-components=1 -C "$HOME/.local/bin" \
             -f "$RUNNER_TEMP/$asset" \
             "cargo-zigbuild-x86_64-unknown-linux-gnu/cargo-zigbuild"
-          cargo-zigbuild --version
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/cargo-zigbuild" --version
       - name: Build
         run: |
           if [ "${{ runner.os }}" = "Linux" ]; then

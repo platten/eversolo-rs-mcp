@@ -338,8 +338,14 @@ mod tests {
         let json = r#"{"devices":[{"name":"dev","host":"192.168.1.50"}]}"#;
         let cfg: Config = serde_json::from_str(json).expect("minimal config parses");
         let dev = &cfg.devices[0];
-        assert!(dev.permissive, "DeviceConfig.permissive should default to true");
-        assert!(dev.binding().permissive, "derived binding should stay permissive");
+        assert!(
+            dev.permissive,
+            "DeviceConfig.permissive should default to true"
+        );
+        assert!(
+            dev.binding().permissive,
+            "derived binding should stay permissive"
+        );
     }
 
     #[test]
